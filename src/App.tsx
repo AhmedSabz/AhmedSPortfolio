@@ -35,19 +35,9 @@ import {
 
 import "./index.css";
 
-const projectIcons = [
-  BrainCircuit,
-  ShieldCheck,
-  Globe,
-];
+const projectIcons = [BrainCircuit, ShieldCheck, Globe];
 
-const skillIcons = [
-  Code2,
-  BrainCircuit,
-  Cpu,
-  Server,
-  Globe,
-];
+const skillIcons = [Code2, BrainCircuit, Cpu, Server, Globe];
 
 function SectionHeading({
   number,
@@ -197,23 +187,29 @@ function App() {
                 </a>
               </div>
 
+              {/* Prominent GitHub and LinkedIn Buttons */}
+
               <div className="social-links">
                 <a
                   href={personalInfo.github}
                   target="_blank"
                   rel="noreferrer"
-                  aria-label="GitHub"
+                  className="social-button github-button"
                 >
-                  <Github />
+                  <Github size={22} />
+                  <span>GitHub</span>
+                  <ArrowUpRight size={16} />
                 </a>
 
                 <a
                   href={personalInfo.linkedin}
                   target="_blank"
                   rel="noreferrer"
-                  aria-label="LinkedIn"
+                  className="social-button linkedin-button"
                 >
-                  <Linkedin />
+                  <Linkedin size={22} />
+                  <span>LinkedIn</span>
+                  <ArrowUpRight size={16} />
                 </a>
               </div>
             </motion.div>
@@ -289,7 +285,7 @@ function App() {
               <div className="stats-grid">
                 {[
                   ["2×", "Cisco Internships"],
-                  ["3", "Featured Projects"],
+                  [String(projects.length), "Featured Projects"],
                   ["2028", "Expected M.S. Graduation"],
                   ["8×", "CI/CD Speedup at Cisco"],
                 ].map(([value, label]) => (
@@ -365,12 +361,17 @@ function App() {
 
             <div className="education-grid">
               {education.map((school, index) => (
-                <article className="panel education-card" key={index}>
+                <article
+                  className="panel education-card"
+                  key={index}
+                >
                   <div className="card-icon">
                     <GraduationCap size={28} />
                   </div>
 
-                  <span className="period">{school.period}</span>
+                  <span className="period">
+                    {school.period}
+                  </span>
 
                   <h3>{school.degree}</h3>
                   <h4>{school.university}</h4>
@@ -418,8 +419,10 @@ function App() {
                           alt={project.name}
                           loading="lazy"
                           onError={(event) => {
-                            event.currentTarget.parentElement!.style.display =
-                              "none";
+                            if (event.currentTarget.parentElement) {
+                              event.currentTarget.parentElement.style.display =
+                                "none";
+                            }
                           }}
                         />
                       </div>
@@ -487,10 +490,10 @@ function App() {
                             href={project.github}
                             target="_blank"
                             rel="noreferrer"
-                            className="button secondary"
+                            className="button github-button"
                           >
                             <Github size={18} />
-                            View Repository
+                            View GitHub Repository
                             <ArrowUpRight size={16} />
                           </a>
                         )}
@@ -541,7 +544,10 @@ function App() {
                 const Icon = skillIcons[index] || Code2;
 
                 return (
-                  <article className="panel skill-card" key={group.category}>
+                  <article
+                    className="panel skill-card"
+                    key={group.category}
+                  >
                     <div className="card-icon">
                       <Icon size={25} />
                     </div>
@@ -576,20 +582,22 @@ function App() {
                 href={personalInfo.linkedin}
                 target="_blank"
                 rel="noreferrer"
-                className="button primary"
+                className="button linkedin-button"
               >
                 <Linkedin size={20} />
                 Connect on LinkedIn
+                <ArrowUpRight size={16} />
               </a>
 
               <a
                 href={personalInfo.github}
                 target="_blank"
                 rel="noreferrer"
-                className="button secondary"
+                className="button github-button"
               >
                 <Github size={20} />
-                GitHub
+                View GitHub
+                <ArrowUpRight size={16} />
               </a>
 
               <a

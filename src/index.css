@@ -147,6 +147,10 @@ p {
   color: var(--text);
 }
 
+.icon-button:hover {
+  border-color: var(--accent);
+}
+
 .mobile-menu {
   display: none;
 }
@@ -188,11 +192,15 @@ p {
   font-size: 13px;
   font-weight: 600;
   padding: 8px 14px;
-  color: #16a34a;
+  color: #4ade80;
   border: 1px solid rgba(34, 197, 94, 0.25);
   background: rgba(34, 197, 94, 0.08);
   border-radius: 30px;
   margin-bottom: 30px;
+}
+
+[data-theme="light"] .availability {
+  color: #15803d;
 }
 
 .status-dot {
@@ -200,6 +208,7 @@ p {
   height: 8px;
   background: #22c55e;
   border-radius: 50%;
+  flex-shrink: 0;
 }
 
 .hero-intro {
@@ -237,6 +246,8 @@ p {
   font-size: 14px;
 }
 
+/* General Buttons */
+
 .button-group {
   display: flex;
   flex-wrap: wrap;
@@ -253,7 +264,11 @@ p {
   border-radius: 9px;
   font-size: 14px;
   font-weight: 600;
-  transition: transform 0.2s, border-color 0.2s;
+  transition:
+    transform 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s,
+    background 0.2s;
 }
 
 .button:hover {
@@ -266,6 +281,11 @@ p {
   border: 1px solid var(--accent-strong);
 }
 
+.primary:hover {
+  background: #1d4ed8;
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.25);
+}
+
 .secondary {
   color: var(--text);
   border: 1px solid var(--border);
@@ -276,19 +296,62 @@ p {
   border-color: var(--accent);
 }
 
+/* GitHub and LinkedIn Buttons */
+
 .social-links {
   display: flex;
-  gap: 20px;
-  margin-top: 30px;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 20px;
 }
 
-.social-links a {
-  color: var(--muted);
-  transition: color 0.2s;
+.social-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 24px;
+  min-width: 155px;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    background 0.2s;
 }
 
-.social-links a:hover {
-  color: var(--accent);
+.github-button {
+  color: #ffffff;
+  background: #24292f;
+  border: 1px solid #57606a;
+}
+
+.github-button:hover {
+  color: #ffffff;
+  background: #373e47;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+.linkedin-button {
+  color: #ffffff;
+  background: #0a66c2;
+  border: 1px solid #0a66c2;
+}
+
+.linkedin-button:hover {
+  color: #ffffff;
+  background: #004182;
+  box-shadow: 0 6px 20px rgba(10, 102, 194, 0.3);
+}
+
+.social-button:hover {
+  transform: translateY(-3px);
+}
+
+.social-button svg {
+  flex-shrink: 0;
 }
 
 /* Profile */
@@ -564,11 +627,14 @@ p {
 
 .project-card {
   overflow: hidden;
-  transition: border-color 0.25s;
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s;
 }
 
 .project-card:hover {
   border-color: var(--accent);
+  box-shadow: 0 8px 30px rgba(37, 99, 235, 0.08);
 }
 
 .project-image-container {
@@ -662,6 +728,10 @@ p {
   margin-top: 35px;
 }
 
+.more-projects:hover {
+  text-decoration: underline;
+}
+
 /* Skills */
 
 .skills-grid {
@@ -693,6 +763,11 @@ p {
   justify-content: center;
 }
 
+.contact-buttons .button {
+  padding: 15px 24px;
+  font-size: 15px;
+}
+
 /* Footer */
 
 .footer {
@@ -714,7 +789,7 @@ p {
   font-size: 13px;
 }
 
-/* Responsive Layout */
+/* Tablet Layout */
 
 @media (max-width: 1000px) {
   .nav-links {
@@ -729,6 +804,8 @@ p {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* Mobile Layout */
 
 @media (max-width: 768px) {
   .mobile-menu {
@@ -815,6 +892,46 @@ p {
     text-align: center;
   }
 }
+
+/* Small Mobile Screens */
+
+@media (max-width: 420px) {
+  .hero h1 {
+    font-size: 40px;
+  }
+
+  .social-button {
+    min-width: 0;
+    flex: 1;
+    padding: 13px 14px;
+  }
+
+  .social-links {
+    gap: 10px;
+  }
+
+  .stat-card {
+    padding: 18px;
+  }
+
+  .stat-card strong {
+    font-size: 28px;
+  }
+
+  .project-body {
+    padding: 20px;
+  }
+
+  .project-metric strong {
+    font-size: 22px;
+  }
+
+  .contact-buttons .button {
+    width: 100%;
+  }
+}
+
+/* Accessibility */
 
 @media (prefers-reduced-motion: reduce) {
   html {
