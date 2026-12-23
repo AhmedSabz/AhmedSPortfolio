@@ -16,6 +16,24 @@ export const personalInfo = {
 };
 
 export const experience = [
+    {
+  company: "San José State University",
+  role: "Graduate Teaching Associate",
+  location: "San Jose, California",
+  period: "September 2026 - December 2026",
+  description: [
+    "Teach CMPE 125 – Digital Design, covering combinational and sequential logic, finite state machines, and digital circuit design.",
+    "Guide students through laboratory exercises, hardware implementation, and circuit debugging.",
+    "Evaluate laboratory assignments and provide technical feedback to strengthen students' understanding of digital systems.",
+  ],
+  technologies: [
+    "Digital Design",
+    "Digital Logic",
+    "Computer Engineering",
+    "Hardware Design",
+    "Technical Instruction",
+  ],
+},
   {
     company: "Cisco",
     role: "Software Engineer Intern",
